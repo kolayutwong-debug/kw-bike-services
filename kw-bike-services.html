@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บริการของเรา - KW Bike Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --kw-black:#0E0E0E;
+    --kw-dark:#1C1C1C;
+    --kw-gray:#2A2A2A;
+    --kw-orange:#FF6600;
+    --kw-white:#FFFFFF;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:'Kanit',system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial,'Noto Sans',sans-serif;
+    background: var(--kw-black);
+    color: var(--kw-white);
+    line-height:1.6;
+  }
+  .container{max-width:1100px;margin:0 auto;padding:28px 20px}
+  .badge{display:inline-block;background:linear-gradient(90deg,#ff7a1a,var(--kw-orange));color:#fff;padding:6px 12px;border-radius:999px;font-size:14px;letter-spacing:.3px}
+  header{
+    background: radial-gradient(1200px 500px at 10% 0%, rgba(255,102,0,.25), transparent 60%),
+                linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0));
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  header .title{display:flex;align-items:center;gap:14px}
+  .logo{
+    width:64px;height:64px;display:grid;place-items:center;
+    background:var(--kw-orange);color:#000;border-radius:14px;
+    font-weight:800;font-size:22px;letter-spacing:.5px;
+  }
+  h1{margin:0;font-size:28px;font-weight:700}
+  h2{font-size:22px;margin:30px 0 10px;font-weight:700;color:#fff}
+  p.lead{opacity:.9;margin:10px 0 0}
+  .hero{
+    margin-top:22px;border:1px solid rgba(255,255,255,.08);
+    background: linear-gradient(135deg,#141414 0%, #101010 50%, #0b0b0b 100%);
+    border-radius: var(--radius);
+    padding:22px;
+    position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:-30% -10% auto auto;width:70%;height:160%;
+    background: conic-gradient(from 180deg, rgba(255,102,0,.18), rgba(255,102,0,0) 40%);
+    filter: blur(40px);opacity:.7;pointer-events:none;
+  }
+  .grid{
+    display:grid;gap:16px;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top:22px;
+  }
+  @media (max-width:980px){ .grid{grid-template-columns: repeat(2, 1fr);} }
+  @media (max-width:640px){ .grid{grid-template-columns: 1fr;} }
+  .card{
+    background:var(--kw-dark);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius: var(--radius);
+    padding:18px;
+    box-shadow:0 10px 24px rgba(0,0,0,.25);
+  }
+  .card h3{margin:0 0 6px;font-size:18px}
+  .card p{margin:0 0 12px;opacity:.92}
+  .cta{display:inline-block;background:var(--kw-orange);color:#000;
+       font-weight:700;padding:9px 14px;border-radius:10px;text-decoration:none}
+  .cta.secondary{background:#2b2b2b;color:#fff;border:1px solid rgba(255,255,255,.15)}
+  .section{margin-top:40px}
+  .section h2 span{color:var(--kw-orange)}
+  table{
+    width:100%;border-collapse:separate;border-spacing:0;
+    background:var(--kw-dark);border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;overflow:hidden;font-size:15px;
+  }
+  thead th{
+    text-align:left;background:#222;padding:12px;border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  tbody td{padding:12px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  .note{font-size:14px;opacity:.85}
+  .cta-bar{
+    margin:26px 0 0;display:flex;gap:12px;flex-wrap:wrap
+  }
+  footer{
+    margin-top:40px;padding:18px 0;border-top:1px solid rgba(255,255,255,.08);
+    color:#ddd;font-size:14px
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="title">
+        <div class="logo">KW</div>
+        <div>
+          <h1>บริการของเรา – KW Bike Shop</h1>
+          <p class="lead">ขาย – ซ่อม – แต่ง ครบจบที่เรา ใส่ใจทุกรายละเอียด • นครสวรรค์</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <span class="badge">ภาพรวมบริการ</span>
+      <p style="margin:10px 0 0">KW Bike Shop เป็นศูนย์บริการรถจักรยานยนต์ครบวงจรที่มีประสบการณ์กว่า 10 ปี ตั้งอยู่ที่นครสวรรค์ เรามุ่งมั่นให้บริการซ่อมบำรุงและตกแต่งรถจักรยานยนต์ทุกยี่ห้อด้วยช่างมืออาชีพ อุปกรณ์ทันสมัย และอะไหล่คุณภาพ บริการของเราแบ่งออกเป็น <b>3 ประเภทหลัก</b> เพื่อตอบสนองความต้องการที่หลากหลายของลูกค้า</p>
+      <div class="cta-bar">
+        <a class="cta" href="#quick">จองคิวงานด่วน</a>
+        <a class="cta secondary" href="#special">สอบถามงานซ่อมเชิงลึก</a>
+        <a class="cta secondary" href="#custom">ปรึกษางานตกแต่ง</a>
+      </div>
+    </div>
+
+    <!-- Quick Service -->
+    <section class="section" id="quick">
+      <h2>1. <span>Quick Service</span> (งานด่วน รอรับได้)</h2>
+      <p>เหมาะสำหรับงานบำรุงรักษาทั่วไปที่ต้องการความรวดเร็ว ลูกค้าสามารถรอรับรถได้ภายในเวลาอันสั้น เหมาะสำหรับผู้ที่มีเวลาจำกัดแต่ต้องการให้รถพร้อมใช้งาน</p>
+
+      <div class="grid">
+        <div class="card"><h3>เปลี่ยนยาง</h3><p>เปลี่ยนยางรถจักรยานยนต์ทุกขนาด ทั้งยางหน้าและยางหลัง พร้อมตั้งศูนย์ล้อ</p><a class="cta" href="#book">30–45 นาที</a></div>
+        <div class="card"><h3>เปลี่ยนน้ำมันเครื่อง</h3><p>ใช้น้ำมันเครื่องคุณภาพสูง พร้อมตรวจเช็คระดับน้ำมันเกียร์และน้ำมันเบรก</p><a class="cta" href="#book">20–30 นาที</a></div>
+        <div class="card"><h3>เปลี่ยนผ้าเบรก</h3><p>เปลี่ยนผ้าเบรกหน้า–หลัง มาตรฐาน OEM</p><a class="cta" href="#book">30–45 นาที</a></div>
+        <div class="card"><h3>ตรวจเช็คระบบไฟ</h3><p>ตรวจสอบไฟหน้า ไฟเลี้ยว ไฟเบรก และระบบไฟฟ้า</p><a class="cta" href="#book">15–30 นาที</a></div>
+        <div class="card"><h3>ล้างรถ</h3><p>ล้างด้วยเครื่องฉีดแรงดันสูง พร้อมเช็ดขัดเงา</p><a class="cta" href="#book">15–20 นาที</a></div>
+        <div class="card"><h3>เติมลมยาง</h3><p>ตรวจสอบและเติมลมยางให้เหมาะสม พร้อมตรวจสอบความสึกหรอ</p><a class="cta" href="#book">5–10 นาที</a></div>
+        <div class="card"><h3>ตรวจเช็คทั่วไป</h3><p>ตรวจสอบสภาพรถโดยรวม ระบบเบรก โซ่ สายพาน ระบบไฟ</p><a class="cta" href="#book">15–20 นาที</a></div>
+        <div class="card"><h3>เปลี่ยนหลอดไฟ</h3><p>เปลี่ยนหลอดไฟหน้า ไฟท้าย ไฟเลี้ยว</p><a class="cta" href="#book">10–15 นาที</a></div>
+        <div class="card"><h3>ปรับตั้งคาร์บูเรเตอร์</h3><p>ปรับแต่งให้เครื่องยนต์ทำงานเต็มประสิทธิภาพ</p><a class="cta" href="#book">30–45 นาที</a></div>
+      </div>
+
+      <h3 style="margin-top:18px">จุดเด่น Quick Service</h3>
+      <ul class="note">
+        <li><b>ความรวดเร็ว:</b> ทีมช่างพร้อมให้บริการทันที ไม่ต้องนัดล่วงหน้า</li>
+        <li><b>คุณภาพมาตรฐาน:</b> ใช้อะไหล่คุณภาพ ตรวจละเอียดก่อนส่งมอบ</li>
+        <li><b>ราคาเป็นธรรม:</b> โปร่งใส ไม่มีค่าใช้จ่ายแอบแฝง พร้อมใบเสร็จ</li>
+        <li><b>พื้นที่พักรอสะดวก:</b> ที่นั่งในร่ม Wi‑Fi ฟรี น้ำดื่ม ห้องน้ำสะอาด</li>
+      </ul>
+    </section>
+
+    <!-- Special Service -->
+    <section class="section" id="special">
+      <h2>2. <span>Special Service</span> (งานซ่อมเชิงลึก)</h2>
+      <p>เหมาะสำหรับงานซ่อมที่ซับซ้อน ต้องใช้ความเชี่ยวชาญและเครื่องมือเฉพาะทาง เหมาะสำหรับรถที่มีปัญหาร้ายแรงหรือต้องการซ่อมแซมระบบสำคัญ</p>
+
+      <table>
+        <thead>
+          <tr><th style="width:32%">บริการ</th><th>รายละเอียด</th><th style="width:22%">เวลาโดยประมาณ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ซ่อมเครื่องยนต์</td><td>ถอดประกอบเครื่องยนต์ ซ่อมลูกสูบ ก้านสูบ วาล์ว ปะเก็น</td><td>1–3 วัน</td></tr>
+          <tr><td>ซ่อมระบบเบรก</td><td>ซ่อมคาลิปเปอร์เบรก เปลี่ยนจานเบรก ปั๊มเบรก สายเบรก</td><td>2–4 ชั่วโมง</td></tr>
+          <tr><td>ซ่อมระบบไฟฟ้า</td><td>วินิจฉัยและซ่อมปัญหาไดชาร์จ รีเลย์ CDI และระบบสายไฟ</td><td>2–6 ชั่วโมง</td></tr>
+          <tr><td>ซ่อมชุดขับเคลื่อน</td><td>เปลี่ยนโซ่ สเตอร์หน้า–หลัง ตั้งศูนย์โซ่</td><td>1–2 ชั่วโมง</td></tr>
+          <tr><td>ซ่อมระบบกันสะเทือน</td><td>เปลี่ยนโช้คอัพหน้า–หลัง ซ่อมโช้ครั่ว เปลี่ยนน้ำมันโช้ค</td><td>2–4 ชั่วโมง</td></tr>
+          <tr><td>ถอดล้างเครื่อง</td><td>ถอดล้างเครื่องยนต์ทั้งหมด ทำความสะอาดคราบคาร์บอน</td><td>1–2 วัน</td></tr>
+          <tr><td>ซ่อมคลัตช์</td><td>เปลี่ยนผ้าคลัตช์ สปริงคลัตช์ ซ่อมปั๊มคลัตช์</td><td>2–4 ชั่วโมง</td></tr>
+          <tr><td>ซ่อมระบบหล่อเย็น</td><td>ซ่อมหม้อน้ำ เปลี่ยนน้ำยาหล่อเย็น ตรวจสอบปั๊มน้ำ</td><td>1–2 ชั่วโมง</td></tr>
+          <tr><td>ซ่อมระบบเชื้อเพลิง</td><td>ล้างหัวฉีด ซ่อมปั๊มน้ำมัน เปลี่ยนกรองน้ำมัน</td><td>2–4 ชั่วโมง</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:18px">จุดเด่น Special Service</h3>
+      <ul class="note">
+        <li><b>ช่างเชี่ยวชาญเฉพาะทาง:</b> ประสบการณ์กว่า 10 ปี ผ่านการอบรมมาตรฐาน</li>
+        <li><b>เครื่องมือครบครัน:</b> เครื่องสแกนระบบไฟฟ้า เครื่องวัดแรงบิด เครื่องทดสอบเครื่องยนต์</li>
+        <li><b>อะไหล่แท้และ OEM:</b> รับประกันทุกชิ้นส่วน</li>
+        <li><b>รับประกันงานซ่อม:</b> 3–6 เดือน ตามประเภทงาน</li>
+        <li><b>บริการรับ–ส่งรถ:</b> พื้นที่นครสวรรค์สำหรับงานซ่อมใหญ่</li>
+      </ul>
+    </section>
+
+    <!-- Customized Service -->
+    <section class="section" id="custom">
+      <h2>3. <span>Customized Service</span> (บริการตกแต่งรถ)</h2>
+      <p>เหมาะสำหรับผู้ที่ต้องการปรับแต่งรถให้มีเอกลักษณ์เฉพาะตัว เพิ่มความสวยงามและประสิทธิภาพ เราให้คำปรึกษาและออกแบบตามความต้องการของลูกค้า</p>
+
+      <table>
+        <thead>
+          <tr><th style="width:32%">บริการ</th><th>รายละเอียด</th><th style="width:22%">เวลาโดยประมาณ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ทำสีรถรอบคัน</td><td>พ่นสีทั้งคัน เลือกสีได้ตามต้องการ พร้อมเคลือบเงา</td><td>3–5 วัน</td></tr>
+          <tr><td>ติดสติกเกอร์ลาย</td><td>ลายกราฟิก ลายธงชาติ ตามสไตล์ที่ต้องการ</td><td>1–2 วัน</td></tr>
+          <tr><td>เปลี่ยนท่อไอเสีย</td><td>ท่อสปอร์ต เพิ่มเสียงทุ้มและสมรรถนะ</td><td>2–3 ชั่วโมง</td></tr>
+          <tr><td>ติดตั้งไฟ LED</td><td>ไฟตกแต่ง ไฟใต้ท้อง ไฟเส้น</td><td>2–4 ชั่วโมง</td></tr>
+          <tr><td>ขัดไฟหน้า</td><td>คืนความใสให้ไฟหน้าที่เหลืองหรือขุ่น</td><td>30–60 นาที</td></tr>
+          <tr><td>เปลี่ยนกระจกมอง</td><td>กระจกสปอร์ต กระจกพับได้</td><td>~30 นาที</td></tr>
+          <tr><td>ติดตั้งแฮนด์จับ</td><td>แฮนด์สปอร์ต แฮนด์สูง ตามสไตล์</td><td>1–2 ชั่วโมง</td></tr>
+          <tr><td>เปลี่ยนเบาะ</td><td>หุ้มใหม่ หรือเปลี่ยนทั้งตัว เลือกสีและลายได้</td><td>1–2 วัน</td></tr>
+          <tr><td>ติดตั้งกล่องท้าย</td><td>เลือกขนาดและรุ่นตามการใช้งาน</td><td>~1 ชั่วโมง</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:18px">จุดเด่น Customized Service</h3>
+      <ul class="note">
+        <li><b>ออกแบบตามสไตล์:</b> ทีมดีไซเนอร์ช่วยให้คำปรึกษา ดูตัวอย่างก่อนตัดสินใจ</li>
+        <li><b>วัสดุคุณภาพสูง:</b> สีเกรดพรีเมียม สติกเกอร์กันน้ำ ไฟ LED ประหยัดพลังงาน</li>
+        <li><b>ช่างฝีมือประณีต:</b> ใส่ใจรายละเอียด งานสวยเรียบเนียน</li>
+        <li><b>ราคาสมเหตุสมผล:</b> มีแพ็กเกจหลายระดับ พร้อมให้คำปรึกษาฟรี</li>
+      </ul>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" id="book">
+      <div class="card" style="text-align:center">
+        <h2 style="margin:0 0 8px">จองคิวออนไลน์ได้ทันที</h2>
+        <p class="note" style="margin:0 0 16px">เลือกบริการ วัน–เวลา และทักแชตยืนยันกับทีมงาน</p>
+        <div class="cta-bar" style="justify-content:center">
+          <a class="cta" href="https://forms.gle/kwbikebooking" target="_blank">กรอกฟอร์มจองคิว</a>
+          <a class="cta secondary" href="https://lin.ee/xxxxxx" target="_blank">แชตกับเราใน LINE</a>
+          <a class="cta secondary" href="tel:0620000000">โทร 062-000-0000</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      KW Bike Shop • สะพานดำ นครสวรรค์ • เปิดทุกวัน 09.00–18.00
+    </footer>
+  </main>
+</body>
+</html>
