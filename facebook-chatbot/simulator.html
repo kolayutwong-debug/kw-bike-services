@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทดลองบอทตอบแชท – KW Bike Shop</title>
+<style>
+  :root { --orange:#FF6600; --black:#0E0E0E; --dark:#1C1C1C; --gray:#2A2A2A; --line:#3a3a3a; --muted:#9a9a9a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--black); color:#fff; font:15px/1.5 "Kanit", "Sarabun", system-ui, sans-serif; }
+  .wrap { max-width:980px; margin:0 auto; padding:20px 16px 32px; display:grid; grid-template-columns: 1fr 300px; gap:20px; }
+  h1 { font-size:20px; margin:0 0 4px; } h1 span { color:var(--orange); }
+  .sub { color:var(--muted); font-size:13px; margin:0 0 16px; }
+  .phone { background:var(--dark); border:1px solid var(--line); border-radius:18px; display:flex; flex-direction:column; height:min(640px, 78vh); overflow:hidden; }
+  .bar { padding:12px 16px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:10px; }
+  .avatar { width:34px; height:34px; border-radius:50%; background:var(--orange); display:grid; place-items:center; font-weight:700; color:#000; }
+  .bar small { color:var(--muted); display:block; font-size:12px; }
+  .log { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:8px; }
+  .msg { max-width:80%; padding:8px 12px; border-radius:16px; white-space:pre-wrap; word-break:break-word; }
+  .bot { background:var(--gray); align-self:flex-start; border-bottom-left-radius:4px; }
+  .me { background:var(--orange); color:#000; align-self:flex-end; border-bottom-right-radius:4px; }
+  .sys { align-self:center; color:var(--muted); font-size:12px; text-align:center; }
+  .qrs { display:flex; flex-wrap:wrap; gap:6px; padding:0 16px 10px; }
+  .qrs button { background:transparent; color:var(--orange); border:1px solid var(--orange); border-radius:16px; padding:5px 12px; font:inherit; font-size:13px; cursor:pointer; }
+  .qrs button:hover, .qrs button:focus-visible { background:var(--orange); color:#000; outline:none; }
+  form { display:flex; gap:8px; padding:10px 12px; border-top:1px solid var(--line); }
+  input { flex:1; background:var(--black); border:1px solid var(--line); color:#fff; border-radius:20px; padding:9px 14px; font:inherit; }
+  input:focus { outline:2px solid var(--orange); outline-offset:-1px; }
+  .btn { background:var(--orange); color:#000; border:0; border-radius:20px; padding:0 16px; font:inherit; font-weight:600; cursor:pointer; }
+  aside { display:flex; flex-direction:column; gap:14px; }
+  .card { background:var(--dark); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .card h2 { font-size:14px; margin:0 0 8px; color:var(--orange); font-weight:600; }
+  .card p { margin:0 0 8px; color:var(--muted); font-size:13px; }
+  .ghost { display:block; width:100%; text-align:left; background:var(--gray); color:#fff; border:1px solid var(--line); border-radius:10px; padding:7px 10px; margin-bottom:6px; font:inherit; font-size:13px; cursor:pointer; }
+  .ghost:hover, .ghost:focus-visible { border-color:var(--orange); outline:none; }
+  code { color:var(--orange); }
+  #events { font-size:12px; color:var(--muted); max-height:180px; overflow-y:auto; margin:0; padding-left:18px; }
+  #events li { margin-bottom:4px; }
+  @media (max-width: 760px) { .wrap { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main>
+    <h1>ทดลองบอทตอบแชท <span>KW Bike Shop</span></h1>
+    <p class="sub">จำลองแชต Messenger ที่ลูกค้าเห็นหลังกดโฆษณา ใช้ตรรกะชุดเดียวกับบอทจริง</p>
+    <div class="phone">
+      <div class="bar"><div class="avatar">KW</div><div>KW Bike Shop<small id="status">บอทกำลังตอบ</small></div></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="qrs" id="qrs"></div>
+      <form id="form"><input id="input" placeholder="พิมพ์ข้อความ เช่น เปลี่ยนยางเท่าไหร่" autocomplete="off" aria-label="ข้อความ"><button class="btn">ส่ง</button></form>
+    </div>
+  </main>
+  <aside>
+    <div class="card">
+      <h2>จำลองการคลิกโฆษณา</h2>
+      <p>ใส่ <code>ref</code> ในโฆษณาเพื่อพาลูกค้าเข้าเมนูที่ตรงกับโฆษณา</p>
+      <button class="ghost" data-ref="">โฆษณาทั่วไป (ไม่มี ref)</button>
+      <button class="ghost" data-ref="QUICK">ref = QUICK (งานด่วน)</button>
+      <button class="ghost" data-ref="SPECIAL">ref = SPECIAL (ซ่อมเชิงลึก)</button>
+      <button class="ghost" data-ref="CUSTOM">ref = CUSTOM (แต่งรถ)</button>
+      <button class="ghost" data-ref="BOOK">ref = BOOK (จองคิว)</button>
+      <button class="ghost" data-ref="PRICE">ref = PRICE (ถามราคา)</button>
+    </div>
+    <div class="card">
+      <h2>ลองอย่างอื่น</h2>
+      <button class="ghost" id="photo">📸 ส่งรูปอาการรถ</button>
+      <button class="ghost" id="admin">👨‍🔧 แอดมินพิมพ์ตอบเอง</button>
+      <button class="ghost" id="reset">↺ เริ่มแชตใหม่</button>
+    </div>
+    <div class="card">
+      <h2>สิ่งที่ส่งถึงร้าน</h2>
+      <ul id="events"><li>ยังไม่มี</li></ul>
+    </div>
+  </aside>
+</div>
+<script src="flows.js"></script>
+<script>
+  const log = document.getElementById('log'), qrs = document.getElementById('qrs'), events = document.getElementById('events');
+  const status = document.getElementById('status');
+  let state = null;
+
+  function add(cls, text) {
+    const d = document.createElement('div');
+    d.className = 'msg ' + cls; d.textContent = text;
+    log.appendChild(d); log.scrollTop = log.scrollHeight;
+  }
+  function sys(text) { const d = document.createElement('div'); d.className = 'sys'; d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; }
+
+  function run(ev) {
+    const r = KWBot.handle(state, ev, Date.now());
+    state = r.state;
+    qrs.innerHTML = '';
+    r.replies.forEach((rep) => add('bot', rep.text));
+    const lastQr = [...r.replies].reverse().find((x) => x.quickReplies);
+    if (lastQr) lastQr.quickReplies.forEach((q) => {
+      const b = document.createElement('button');
+      b.textContent = q.title;
+      b.onclick = () => { add('me', q.title); run({ type: 'payload', payload: q.payload, text: q.title }); };
+      qrs.appendChild(b);
+    });
+    log.scrollTop = log.scrollHeight;
+    if (!r.replies.length && ev.type !== 'referral') sys('บอทเงียบ — แอดมินกำลังดูแลแชตนี้');
+    r.actions.forEach(showAction);
+    const paused = state.pausedUntil && Date.now() < state.pausedUntil;
+    status.textContent = paused ? 'แอดมินดูแลอยู่ (บอทพัก)' : 'บอทกำลังตอบ';
+  }
+
+  function showAction(a) {
+    if (events.firstElementChild && events.firstElementChild.textContent === 'ยังไม่มี') events.innerHTML = '';
+    const li = document.createElement('li');
+    if (a.type === 'booking') {
+      const b = a.booking;
+      li.textContent = '📅 การจอง: ' + b.name + ' ' + b.phone + ' • ' + b.bike + ' • ' + b.date + (b.source && b.source.ref ? ' • จากโฆษณา ref=' + b.source.ref : '');
+    } else if (a.type === 'lead') {
+      li.textContent = '💰 ลีดขอราคา: ' + (a.context || '-') + ' — "' + a.text + '"';
+    } else {
+      li.textContent = '👤 ส่งต่อแอดมิน (' + a.reason + ')';
+    }
+    events.prepend(li);
+  }
+
+  document.getElementById('form').onsubmit = (e) => {
+    e.preventDefault();
+    const input = document.getElementById('input'), t = input.value.trim();
+    if (!t) return;
+    add('me', t); input.value = '';
+    run({ type: 'text', text: t });
+  };
+  document.querySelectorAll('[data-ref]').forEach((b) => b.onclick = () => {
+    state = null; log.innerHTML = ''; qrs.innerHTML = '';
+    sys('ลูกค้ากดปุ่ม "ส่งข้อความ" จากโฆษณา' + (b.dataset.ref ? ' (ref=' + b.dataset.ref + ')' : ''));
+    run({ type: 'referral', referral: { ref: b.dataset.ref || null, adId: 'demo-ad', source: 'ADS' } });
+  });
+  document.getElementById('photo').onclick = () => { add('me', '📷 [รูปภาพ]'); run({ type: 'attachment', attachments: ['image'] }); };
+  document.getElementById('admin').onclick = () => {
+    add('bot', 'แอดมิน: สวัสดีครับ เดี๋ยวผมช่วยดูให้นะครับ');
+    state = Object.assign(state || KWBot.newState(), { pausedUntil: Date.now() + KWBot.SHOP.handoffHours * 3600e3, step: 'idle' });
+    status.textContent = 'แอดมินดูแลอยู่ (บอทพัก)';
+    sys('แอดมินตอบเอง → บอทหยุดตอบแชตนี้ ' + KWBot.SHOP.handoffHours + ' ชม. (ลูกค้าพิมพ์ "เมนู" เพื่อเรียกบอทกลับ)');
+  };
+  document.getElementById('reset').onclick = () => { state = null; log.innerHTML = ''; qrs.innerHTML = ''; status.textContent = 'บอทกำลังตอบ'; run({ type: 'payload', payload: 'GET_STARTED' }); };
+  run({ type: 'payload', payload: 'GET_STARTED' });
+</script>
+</body>
+</html>
